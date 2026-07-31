@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-biohazard-950 text-slate-300 font-sans antialiased;
+    margin: 0;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(60% 50% at 50% 0%, rgba(132, 221, 31, 0.08), transparent 70%),
+      radial-gradient(40% 40% at 90% 10%, rgba(168, 85, 247, 0.06), transparent 70%);
+    background-repeat: no-repeat;
+  }
+
+  ::selection {
+    @apply bg-toxic-400/30 text-toxic-100;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-biohazard-900;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-biohazard-600 rounded-full;
+    border: 2px solid #070b12;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-toxic-700;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-biohazard-800/70 backdrop-blur-sm border border-white/5;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1.5 hover:border-toxic-400/40 hover:shadow-toxic;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-toxic-400/60 disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .btn-toxic {
+    @apply btn bg-toxic-400 text-biohazard-950 hover:bg-toxic-300 hover:shadow-toxic-lg;
+  }
+  .btn-ghost {
+    @apply btn border border-white/10 text-slate-200 hover:border-toxic-400/50 hover:text-toxic-200 hover:bg-toxic-400/5;
+  }
+
+  .stat-num {
+    @apply font-mono tabular-nums;
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(132, 221, 31, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(132, 221, 31, 0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 24px rgba(132, 221, 31, 0.55);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
